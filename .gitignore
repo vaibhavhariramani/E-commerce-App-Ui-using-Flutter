@@ -32,7 +32,6 @@
 /build/
 
 # Web related
-lib/generated_plugin_registrant.dart
 
 # Symbolication related
 app.*.symbols
@@ -60,3 +59,7 @@ key.properties
 *-firebase-adminsdk-*.json
 service-account*.json
 .firebase/
+
+# Node tooling under tool/
+node_modules/
+tool/**/package-lock.json

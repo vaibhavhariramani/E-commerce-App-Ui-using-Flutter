@@ -1,11 +1,11 @@
 {
-    "name": "app",
-    "short_name": "app",
+    "name": "Vigilante",
+    "short_name": "Vigilante",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#E63946",
+    "theme_color": "#E63946",
+    "description": "A small Flutter shopping UI: product grid, details and cart.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
