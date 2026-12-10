@@ -1,168 +1,189 @@
 <div align="center">
 
-<img src="docs/banner.jpg" alt="Vigilante, a small Flutter shopping UI" width="100%">
+<img src="docs/banner.jpg" alt="Vigilante: a clean Flutter shopping UI" width="100%">
 
-# Vigilante · E-commerce UI in Flutter
+<h3>A clean, open-source Flutter shopping UI you can read in an afternoon.<br>Product grid, details and a cart on Material 3 and Provider, running on Android, iOS, web and desktop browsers.</h3>
 
-**A small shopping front end to learn Flutter state management.**<br>
-A product grid from a public demo API, product details and a cart, with state handled by Provider.
-
-[![License](https://img.shields.io/badge/license-all%20rights%20reserved-F4A261.svg)](#-licence-and-security)
-[![Status](https://img.shields.io/badge/status-learning%20project-8E7DBE)](#-known-limitations)
+[![CI](https://img.shields.io/github/actions/workflow/status/vaibhavhariramani/E-commerce-App-Ui-using-Flutter/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white&color=E63946)](https://github.com/vaibhavhariramani/E-commerce-App-Ui-using-Flutter/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/vaibhavhariramani/E-commerce-App-Ui-using-Flutter?color=E63946&logo=github)](https://github.com/vaibhavhariramani/E-commerce-App-Ui-using-Flutter/releases)
+[![Downloads](https://img.shields.io/github/downloads/vaibhavhariramani/E-commerce-App-Ui-using-Flutter/total?color=E63946&logo=android&logoColor=white)](https://github.com/vaibhavhariramani/E-commerce-App-Ui-using-Flutter/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-1D3557)](LICENSE)
 <br>
-[![Flutter](https://img.shields.io/badge/Flutter-3.50%20checked-02569B?logo=flutter&logoColor=white)](#-flutter-and-dart-compatibility)
-[![Dart](https://img.shields.io/badge/Dart-%3E%3D2.12-0175C2?logo=dart&logoColor=white)](https://dart.dev)
-[![State](https://img.shields.io/badge/state-Provider-E76F51)](https://pub.dev/packages/provider)
-[![API](https://img.shields.io/badge/data-Fake%20Store%20API-2A9D8F)](https://fakestoreapi.com)
-[![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20Web-264653)](#-run-on-the-web)
+[![Flutter 3.50](https://img.shields.io/badge/Flutter-3.50-1D3557?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Platforms](https://img.shields.io/badge/platforms-Android%20%C2%B7%20iOS%20%C2%B7%20Web-1D3557)](#-get-the-app)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-457B9D)](CONTRIBUTING.md)
+[![Stars](https://img.shields.io/github/stars/vaibhavhariramani/E-commerce-App-Ui-using-Flutter?style=flat&color=457B9D&logo=github)](https://github.com/vaibhavhariramani/E-commerce-App-Ui-using-Flutter/stargazers)
 
-<a href="#-run-locally"><img src="https://img.shields.io/badge/▶%20Run%20it%20in%20one%20minute-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Run it"></a>
+<a href="https://vaibhavhariramani.github.io/E-commerce-App-Ui-using-Flutter/"><img src="https://img.shields.io/badge/Try%20the%20web%20demo-E63946?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Try the web demo"></a>
+<a href="https://github.com/vaibhavhariramani/E-commerce-App-Ui-using-Flutter/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-1D3557?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+<a href="#-docker"><img src="https://img.shields.io/badge/Run%20with%20Docker-457B9D?style=for-the-badge&logo=docker&logoColor=white" alt="Run with Docker"></a>
 
 </div>
 
 ---
 
-Vigilante is a compact Flutter app built as an exercise in e-commerce UI and state management. It loads products from the public [Fake Store API](https://fakestoreapi.com), shows them in a grid, opens a product detail page and keeps a cart with a running total and an item count in the app bar. No backend, account or API key is needed.
+**Vigilante** is a small storefront built to show how a real Flutter shopping UI fits together: a catalogue loaded from a REST API, category filters, a product page and a cart with quantities and totals, all in about 600 lines of readable Dart. It uses the public [Fake Store API](https://fakestoreapi.com), so it runs with no backend, account or API key. Fork it as a starter, use it to learn Provider, or point it at your own product API with one build flag.
 
 ## ✨ Features
 
-| | Feature | What it does |
+| | Feature | Why it matters |
 | :-: | --- | --- |
-| 🛍️ | **Product grid** | Products with image, name and price from `https://fakestoreapi.com/products`. |
-| 🔍 | **Product details** | Large image, price, description and an **Add to Cart** button. |
-| 🛒 | **Cart** | Running total and item count, shared across screens with Provider. |
-| 🧭 | **Drawer** | A side drawer with a country header (static for now, see limitations). |
+| 🛍️ | **Product grid** | A responsive grid that fits two columns on a phone and more on a tablet or desktop. |
+| 🏷️ | **Category filters** | Chips built from the data itself, so new categories appear without code changes. |
+| ⭐ | **Ratings and details** | Price, rating, review count and description on a clean product page. |
+| 🛒 | **Cart with quantities** | Plus and minus steppers, a live badge in the app bar and totals that are exact to the cent. |
+| 🌗 | **Light and dark themes** | Material 3 themes from one brand colour, following the system setting. |
+| 🔌 | **Bring your own API** | `--dart-define=PRODUCTS_URL=...` points the app at any API with the same JSON shape. |
+| 🧯 | **Friendly errors** | A clear message and a retry button when the catalogue can't load. |
+| 🧪 | **Tested** | Unit tests for the cart and API client, plus a widget test with a mocked HTTP client. |
 
 ## 📸 Screenshots
 
-Taken from the app running on an Android phone.
+Taken with Playwright at 2x from the release web build, showing live data from the Fake Store API ([`tool/screenshots`](tool/screenshots/capture.mjs); CI re-captures them on every pull request).
 
 <div align="center">
 
-| Product grid | Product details | Cart |
-| :-: | :-: | :-: |
-| <img src="docs/screenshots/products.jpg" width="220" alt="Product grid"> | <img src="docs/screenshots/product-details.jpg" width="220" alt="Product details"> | <img src="docs/screenshots/cart.jpg" width="220" alt="Cart"> |
+| Catalogue | Product | Cart | Filtered |
+| :-: | :-: | :-: | :-: |
+| <img src="docs/screenshots/home.jpg" width="190" alt="Catalogue"> | <img src="docs/screenshots/product.jpg" width="190" alt="Product details"> | <img src="docs/screenshots/cart.jpg" width="190" alt="Cart"> | <img src="docs/screenshots/category.jpg" width="190" alt="Electronics filter"> |
 
 </div>
 
-## 👥 Who it's for
+<details>
+<summary><b>🌙 Dark mode</b></summary>
+<br>
+<div align="center">
 
-- **Flutter learners** who want a small, readable example of fetching JSON, navigating between screens and sharing state with Provider.
-- Not a production shop: there is no checkout, payment or backend.
+| Catalogue | Product | Cart | Filtered |
+| :-: | :-: | :-: | :-: |
+| <img src="docs/screenshots/home-dark.jpg" width="190" alt="Catalogue, dark"> | <img src="docs/screenshots/product-dark.jpg" width="190" alt="Product details, dark"> | <img src="docs/screenshots/cart-dark.jpg" width="190" alt="Cart, dark"> | <img src="docs/screenshots/category-dark.jpg" width="190" alt="Electronics filter, dark"> |
 
-## 🏗 Architecture
+</div>
+</details>
 
-```mermaid
-flowchart LR
-    API["Fake Store API<br/>/products"] -- http GET --> PLV["ProductListView"]
-    PLV --> PD["ProductDetails"]
-    PD -- add --> Cart[("Cart<br/>ChangeNotifier")]
-    Cart --> AppBar["App bar count"]
-    Cart --> CV["CartView<br/>total and items"]
+<details>
+<summary><b>🖥️ Desktop</b></summary>
+<br>
+<div align="center">
+
+<img src="docs/screenshots/desktop-home.jpg" width="720" alt="Catalogue on desktop"><br><br>
+<img src="docs/screenshots/desktop-product.jpg" width="720" alt="Product on desktop">
+
+</div>
+</details>
+
+## 📲 Get the app
+
+| Platform | How | Status |
+| --- | --- | --- |
+| 🌐 **Web** | [GitHub Pages demo](https://vaibhavhariramani.github.io/E-commerce-App-Ui-using-Flutter/) | Deployed by the Pages workflow once this setup is on `main` and Pages is enabled |
+| 🤖 **Android** | APK from [Releases](https://github.com/vaibhavhariramani/E-commerce-App-Ui-using-Flutter/releases) | Built on every `v*` tag; no release published yet |
+| 🍎 **iOS** | [Build from source](#%EF%B8%8F-build-from-source) | Not on the App Store |
+| 🐳 **Docker** | [`ghcr.io/vaibhavhariramani/e-commerce-app-ui-using-flutter`](#-docker) | Published from `main` once this setup is merged |
+
+## 🐳 Docker
+
+```bash
+docker run --rm -p 8080:80 ghcr.io/vaibhavhariramani/e-commerce-app-ui-using-flutter
 ```
 
-```
-lib/
-├── main.dart              MultiProvider setup, MaterialApp
-├── models.dart/           Cart, Flags (ChangeNotifiers), Country model
-└── screens/
-    ├── home.dart          app bar with cart count, drawer
-    ├── productlistview.dart
-    ├── product_details.dart
-    └── cartview.dart
+Open <http://localhost:8080>. To build it yourself, or against your own API:
+
+```bash
+docker build -t vigilante --build-arg PRODUCTS_URL=https://your-api.example/products .
 ```
 
-## 🧰 Tech stack
+## 🛠️ Build from source
 
-| Layer | Technology |
-|---|---|
-| App | Flutter, Dart (null safe) |
-| State | `provider` |
-| Network | `http` |
-| Images | `flutter_svg` and network images |
-
-## ✅ Prerequisites
-
-- Flutter with Dart 2.12 or newer (Flutter 3.50 checked).
-- An Android or iOS device or emulator, or Chrome.
-- Internet access to reach `fakestoreapi.com`.
-
-## 🎯 Flutter and Dart compatibility
-
-| | Version |
-|---|---|
-| Dart SDK constraint | `>=2.12.0 <3.0.0` (Dart 3 accepts it) |
-| Flutter | 3.50.2 checked |
-
-**Checked on 2026-12-10 with Flutter 3.50.2:** `flutter pub get` and `flutter build web --release` succeed, and `flutter analyze` finds no errors in `lib/`. The default `test/widget_test.dart` does not compile and needs updating. Android and iOS builds were not run for this check.
-
-## 🔥 Firebase or AWS setup
-
-Not needed. The app uses no Firebase or AWS services.
-
-## ⚙️ Environment configuration
-
-None. The only external address is the Fake Store API URL in `lib/screens/productlistview.dart`.
-
-## 💻 Run locally
+You need **Flutter 3.50** (Dart 3). For mobile, add Android Studio or Xcode.
 
 ```bash
 git clone https://github.com/vaibhavhariramani/E-commerce-App-Ui-using-Flutter.git
 cd E-commerce-App-Ui-using-Flutter
 flutter pub get
-flutter run
+flutter run -d chrome          # or an Android or iOS device
 ```
-
-## 🤖 Build for Android
 
 ```bash
-flutter build apk --release
+flutter test                   # unit and widget tests
+flutter build web --release    # static site in build/web
+flutter build apk --release    # Android APK
 ```
 
-The Android project is from 2021 (`compileSdkVersion 30`, `minSdkVersion 16`, application id `com.example.app`). Current Flutter may ask you to raise these; release signing is not set up.
-
-## 🌐 Run on the web
+**Your own product API.** Any endpoint that returns a JSON array of `{id, title, price, description, category, image, rating: {rate, count}}` works:
 
 ```bash
-flutter run -d chrome
-flutter build web --release   # static site in build/web
+flutter run --dart-define=PRODUCTS_URL=https://your-api.example/products
 ```
 
-## 🎨 Branding
+**Checked for this README:** `flutter analyze` reports infos only (Flutter 3.50 suggests the new `material_ui` import), `flutter test` passes (4 tests), and `flutter build web --release` succeeds on Flutter 3.50.2. The Android and iOS projects were regenerated for Flutter 3.50 (id `com.vaibhav.vigilante.app`) but not built for this README; release APKs are built by the release workflow.
 
-- **Name:** the app bar title in `lib/screens/home.dart` and `android:label` in `AndroidManifest.xml`.
-- **Colours:** the theme in `lib/main.dart` and the drawer header colour in `home.dart`.
-- **Data source:** swap the API URL in `productlistview.dart` and the parsing in the same file.
+## 🧭 How it works
 
-## 🤝 Contributing
+```mermaid
+flowchart LR
+    API[(Fake Store API<br>/products)] -->|HTTP GET once| PA[ProductApi]
+    PA --> HS[HomeScreen<br>grid + category chips]
+    HS -->|tap| PS[ProductScreen]
+    PS -->|Add to cart| C{{Cart<br>ChangeNotifier}}
+    C -->|notifies| B[CartButton badge]
+    C -->|notifies| CS[CartScreen<br>steppers + total]
+```
 
-Small improvements are welcome: fork, branch from `main`, run `flutter analyze`, and open a pull request.
+```
+lib/
+├── main.dart              providers and themes
+├── theme.dart             brand colour, Material 3 themes, money format
+├── models/
+│   ├── product.dart       Fake Store JSON → Product
+│   └── cart.dart          cart lines, quantities, totals in cents
+├── services/
+│   └── product_api.dart   HTTP client, PRODUCTS_URL setting
+├── screens/               home, product, cart
+└── widgets/               product card, product image, cart button
+test/                      cart, API client and widget tests
+tool/screenshots/          Playwright capture for this README
+```
+
+**The clever part:** everything that changes lives in one `Cart` `ChangeNotifier`, and only the widgets that show cart data listen to it, so adding an item re-renders the badge and the cart, not the catalogue. The catalogue is fetched once in `initState`, so cart changes never trigger a network call. Money is added up in whole cents, so a cart of $109.95 + $22.30 + $109.00 shows exactly `$241.25`, never floating-point noise like `241.24999999999997`. And because `ProductApi` takes an injectable `http.Client`, the widget test runs the real screens against a mocked API.
 
 ## 🗺️ Roadmap
 
-- [x] Product grid, details and cart with Provider
-- [ ] List countries from a public API with flag, name and code (the drawer is static today)
-- [ ] Share the selected country over WhatsApp
-- [ ] Fix the default widget test
-- [ ] Update the Android project to current SDK levels
+- [x] Dart 3, Flutter 3.50, Material 3
+- [x] Light and dark themes
+- [x] Category filters and ratings
+- [x] Cart quantities and exact totals
+- [x] Tests, CI, Docker image and release workflow
+- [ ] Search
+- [ ] Keep the cart between sessions
+- [ ] Wishlist
+- [ ] Checkout flow against a mock payment API
+- [ ] Localised prices and currencies
 
-## ⚠️ Known limitations
+## 🤝 Contributing
 
-- The country drawer is hard-coded to Afghanistan; the country list and WhatsApp sharing from the original task list were never built.
-- No checkout, persistence or backend.
-- The cart total title has a typo ("Toal") in `cartview.dart`.
+Contributions of every size are welcome, and this is a good repo for a first Flutter pull request. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md), then open a PR against `main`.
 
-## 🔗 Related projects
+Looking for a full app with a backend? See [Local Bazaar](https://github.com/vaibhavhariramani/local-bazaar), the multi-store marketplace with a customer app, admin panel and [rider app](https://github.com/vaibhavhariramani/delivery-app-using-flutter).
 
-- [local-bazaar](https://github.com/vaibhavhariramani/local-bazaar): a complete multi-store commerce platform in Flutter and Firebase.
-- [Ecommerce-App-using-Flutter-and-Firebase](https://github.com/vaibhavhariramani/Ecommerce-App-using-Flutter-and-Firebase): a full customer shopping app.
+## 🔐 Privacy & security
 
-## 📄 Licence and security
+- No accounts, payments, analytics or tracking. The cart stays in memory on your device.
+- The only network calls are to the product API and its image URLs.
+- No API keys or secrets are in the repository. See [SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
-- **Licence:** this repository has no licence file yet, so all rights are reserved by the author.
-- **Security:** the app has no secrets or backend. Report any issue privately to the maintainer through [LinkedIn](https://www.linkedin.com/in/vaibhav-hariramani/).
+## 📄 License
+
+[MIT](LICENSE) © 2026 Vaibhav Hariramani. Product data and images come from the [Fake Store API](https://fakestoreapi.com) and are used for demonstration only. See [CHANGELOG.md](CHANGELOG.md) for what's new.
+
+---
 
 <div align="center">
-<br>
-Made with ❤️ in 🇮🇳 by <a href="https://github.com/vaibhavhariramani">Vaibhav Hariramani</a>
+
+**If this project helps you, please give it a ⭐. It helps others find it.**
+
+<a href="https://github.com/vaibhavhariramani/E-commerce-App-Ui-using-Flutter/stargazers"><img src="https://img.shields.io/github/stars/vaibhavhariramani/E-commerce-App-Ui-using-Flutter?style=for-the-badge&color=E63946&logo=github" alt="Star on GitHub"></a>
+
+Made with ❤️ in 🇮🇳 by [Vaibhav Hariramani](https://github.com/vaibhavhariramani)
+
 </div>

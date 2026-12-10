@@ -67,7 +67,24 @@ async function shot(page, name) {
 
 const button = (page, name) => page.getByRole('button', { name }).first();
 
+// Flutter only puts tiles near the viewport into the accessibility tree, so
+// scroll the grid until the product shows up.
+async function scrollTo(page, name) {
+  for (let i = 0; i < 15 && !(await button(page, name).count()); i++) {
+    await page.mouse.move(page.viewportSize().width / 2, page.viewportSize().height * 0.6);
+    await page.mouse.wheel(0, 400);
+    await page.waitForTimeout(500);
+  }
+}
+
+async function scrollToTop(page) {
+  await page.mouse.move(page.viewportSize().width / 2, page.viewportSize().height * 0.6);
+  await page.mouse.wheel(0, -20000);
+  await page.waitForTimeout(800);
+}
+
 async function openProduct(page, name) {
+  await scrollTo(page, name);
   try {
     await button(page, name).click({ timeout: 15000 });
   } catch (e) {
@@ -103,6 +120,7 @@ async function tour(page, suffix) {
   await shot(page, `cart${suffix}`);
   await back(page);
 
+  await scrollToTop(page);
   await page.getByRole('checkbox', { name: /electronics/i }).or(button(page, /^Electronics$/)).first().click();
   await page.waitForTimeout(800);
   await settle(page);

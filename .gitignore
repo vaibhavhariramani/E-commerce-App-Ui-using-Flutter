@@ -62,3 +62,4 @@ service-account*.json
 
 # Node tooling under tool/
 node_modules/
+tool/**/package-lock.json
