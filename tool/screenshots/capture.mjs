@@ -38,6 +38,8 @@ async function session({ scheme = 'light', width = 390, height = 844 } = {}) {
     });
   }
   const page = await context.newPage();
+  page.on('response', (r) => { if (r.url().includes('fakestoreapi.com/products')) console.log('products API:', r.status()); });
+  page.on('requestfailed', (r) => { if (r.url().includes('fakestoreapi')) console.log('request failed:', r.url(), r.failure()?.errorText); });
   await page.goto(APP_URL);
   // Flutter web draws to a canvas; its accessibility tree gives Playwright
   // real buttons to click. Turn it on once the app has started.
@@ -66,7 +68,15 @@ async function shot(page, name) {
 const button = (page, name) => page.getByRole('button', { name }).first();
 
 async function openProduct(page, name) {
-  await button(page, name).click();
+  try {
+    await button(page, name).click({ timeout: 15000 });
+  } catch (e) {
+    await page.screenshot({ path: `${OUT}/failure.png` });
+    const labels = await page.evaluate(() =>
+      [...document.querySelectorAll('flt-semantics[role="button"]')].map((e) => e.getAttribute('aria-label') ?? e.textContent));
+    console.error('Buttons on screen:', labels);
+    throw e;
+  }
   await page.waitForTimeout(1200);
   await settle(page);
 }
