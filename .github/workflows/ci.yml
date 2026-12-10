@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Analyze, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.2
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: flutter build web --release
+
+  screenshots:
+    name: README screenshots
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.2
+          channel: stable
+          cache: true
+      - run: flutter build web --release
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Capture
+        working-directory: tool/screenshots
+        run: |
+          (cd ../../build/web && python3 -m http.server 8603 >/dev/null 2>&1 &)
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          OUT_DIR="$GITHUB_WORKSPACE/screenshots" npm run capture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/
