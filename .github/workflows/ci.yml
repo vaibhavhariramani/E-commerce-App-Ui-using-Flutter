@@ -38,27 +38,43 @@ jobs:
     name: README screenshots
     needs: build
     runs-on: ubuntu-latest
-    # fakestoreapi.com sometimes refuses cloud runners; don't fail CI for it.
+    # The app shows live data from fakestoreapi.com, which often refuses
+    # GitHub-hosted runners. When it does, the job skips the capture with a
+    # notice instead of failing; the committed screenshots stay as they are.
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - name: Check the product API is reachable
+        id: api
+        run: |
+          if curl -sf --max-time 20 -A "Mozilla/5.0" https://fakestoreapi.com/products | python3 -c 'import json,sys; assert len(json.load(sys.stdin)) > 0'; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Screenshots skipped::fakestoreapi.com is not reachable from this runner, so the README screenshots were not re-captured."
+          fi
+      - if: steps.api.outputs.ok == 'true'
+        uses: actions/checkout@v4
+      - if: steps.api.outputs.ok == 'true'
+        uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.2
           channel: stable
           cache: true
-      - run: flutter build web --release
-      - uses: actions/setup-node@v4
+      - if: steps.api.outputs.ok == 'true'
+        run: flutter build web --release
+      - if: steps.api.outputs.ok == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Capture
+        if: steps.api.outputs.ok == 'true'
         working-directory: tool/screenshots
         run: |
           (cd ../../build/web && python3 -m http.server 8603 >/dev/null 2>&1 &)
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
           OUT_DIR="$GITHUB_WORKSPACE/screenshots" npm run capture
-      - if: always()
+      - if: always() && steps.api.outputs.ok == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: screenshots
