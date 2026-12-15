@@ -1,0 +1,12 @@
+{
+  "name": "vigilante-screenshots",
+  "private": true,
+  "type": "module",
+  "description": "Captures the README screenshots from a release web build.",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.57.0"
+  }
+}
